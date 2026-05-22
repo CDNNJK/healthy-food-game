@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Азбука здорового питания</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="background-decor decor-1">🍓</div>
+  <div class="background-decor decor-2">🥦</div>
+  <div class="background-decor decor-3">🍊</div>
+  <div class="background-decor decor-4">🥕</div>
+  <div class="background-decor decor-5">⭐</div>
+
+  <div class="app">
+    <header class="top-panel">
+      <div>
+        <h1>🍎 Азбука здорового питания</h1>
+        <p>Яркая обучающая веб-игра для детей</p>
+      </div>
+      <div class="header-actions">
+        <button class="sound-btn" onclick="toggleMusic()" id="musicButton">🎵 Музыка: выкл.</button>
+        <div class="profile-card">
+          <span>Игрок:</span>
+          <strong id="playerNameLabel">Гость</strong>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="screenMenu" class="screen active colorful-screen">
+        <div class="hero hero-modern">
+          <div class="hero-left">
+            <div class="hero-badge">🌟 Учись, играй и собирай звёзды!</div>
+            <h2>Стань героем здорового питания</h2>
+            <p>Проходи уровни, открывай статьи Азбуки здоровья, собирай баллы и узнавай, какие привычки помогают быть сильным, бодрым и внимательным.</p>
+            <div class="name-box">
+              <input id="playerNameInput" type="text" placeholder="Введи имя игрока" maxlength="20" />
+              <button onclick="savePlayerName()">💾 Сохранить имя</button>
+            </div>
+          </div>
+          <div class="hero-right">
+            <div class="mascot-card">
+              <div class="mascot-glow"></div>
+              <div class="mascot">🦸‍♀️🥗</div>
+              <div class="mini-label">здоровье + знания</div>
+            </div>
+            <div class="menu-buttons menu-grid">
+              <button class="menu-primary" onclick="showScreen('screenLevelSelect')"><span>▶</span><b>Начать игру</b><small>выбери уровень</small></button>
+              <button onclick="showScreen('screenTheory')"><span>📘</span><b>Правила питания</b><small>короткие советы</small></button>
+              <button onclick="showScreen('screenAlphabet')"><span>🔤</span><b>Азбука здоровья</b><small>статьи по буквам</small></button>
+              <button onclick="showScreen('screenProgress')"><span>⭐</span><b>Мой прогресс</b><small>баллы и достижения</small></button>
+              <button onclick="openTeacherPanel()"><span>👩‍🏫</span><b>Панель учителя</b><small>результаты учеников</small></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="screenTheory" class="screen">
+        <h2>📘 Основы здорового питания</h2>
+        <p class="lead">Запомни простые правила: ешь разнообразно, пей воду, не пропускай завтрак и выбирай полезные перекусы.</p>
+        <div class="cards">
+          <div class="card card-green"><h3>🥦 Овощи и фрукты</h3><p>Они содержат витамины, минералы и клетчатку. Желательно есть их каждый день.</p></div>
+          <div class="card card-yellow"><h3>🥣 Завтрак</h3><p>Полезный завтрак помогает лучше учиться, быть внимательным и энергичным.</p></div>
+          <div class="card card-blue"><h3>💧 Вода</h3><p>Чистая вода полезнее сладкой газировки. Она помогает организму работать правильно.</p></div>
+          <div class="card card-pink"><h3>🍬 Сладости</h3><p>Сладости можно есть иногда, но не каждый день и не вместо полноценной еды.</p></div>
+          <div class="card card-orange"><h3>🍟 Фастфуд</h3><p>Бургеры, чипсы и картофель фри содержат много соли и жира, поэтому их лучше ограничивать.</p></div>
+          <div class="card card-purple"><h3>🥛 Молочные продукты</h3><p>Молоко, творог и йогурт помогают укреплять кости и зубы.</p></div>
+          <div class="card card-green"><h3>🐟 Белок</h3><p>Рыба, яйца, мясо, бобовые и творог помогают расти и восстанавливать силы.</p></div>
+          <div class="card card-yellow"><h3>🍽️ Режим питания</h3><p>Лучше питаться регулярно, чтобы организму хватало энергии в течение дня.</p></div>
+        </div>
+        <button onclick="showScreen('screenMenu')">⬅ Назад</button>
+      </section>
+
+
+
+      <section id="screenAlphabet" class="screen alphabet-screen">
+        <h2>🔤 Азбука здоровья</h2>
+        <p class="lead">Короткие статьи для учеников: о витаминах, полезных продуктах, воде, режиме питания и вредных привычках. Нажми на букву, чтобы открыть материал.</p>
+        <div id="alphabetNav" class="alphabet-nav"></div>
+        <div id="articleBox" class="article-box">
+          <div class="article-empty">Выбери букву сверху и прочитай статью 📚</div>
+        </div>
+        <div class="alphabet-actions">
+          <button onclick="markArticleRead()">✅ Я прочитал(а)</button>
+          <button onclick="showReadArticles()">📖 Прочитанные статьи</button>
+          <button onclick="showScreen('screenMenu')">⬅ Назад</button>
+        </div>
+      </section>
+
+
+      <section id="screenLevelSelect" class="screen">
+        <h2>🎯 Выбор уровня</h2>
+        <p class="lead">Выбери сложность. Учительские задания тоже появятся в нужном уровне.</p>
+        <div class="level-select-grid">
+          <button onclick="startGame(1)"><b>Уровень 1</b><small>Новичок</small></button>
+          <button onclick="startGame(2)"><b>Уровень 2</b><small>Знаток</small></button>
+          <button onclick="startGame(3)"><b>Уровень 3</b><small>Эксперт</small></button>
+          <button onclick="startGame('all')"><b>Все уровни</b><small>полная игра</small></button>
+        </div>
+        <button onclick="showScreen('screenMenu')">⬅ Назад</button>
+      </section>
+
+      <section id="screenGame" class="screen game-screen">
+        <div class="game-header">
+          <div>🏁 Уровень: <strong id="levelText">1</strong></div>
+          <div>⭐ Баллы: <strong id="scoreText">0</strong></div>
+          <div>❓ Вопрос: <strong id="questionNumberText">1</strong></div>
+        </div>
+
+        <div id="questionCard" class="question-card">
+          <div id="feedbackOverlay" class="feedback-overlay"></div>
+          <div id="starsBurst" class="stars-burst"></div>
+          <div id="levelBadge" class="level-badge">Новичок</div>
+          <div id="emojiBox" class="emoji">🍎</div>
+          <h2 id="questionText">Вопрос</h2>
+          <p id="hintText">Подсказка появится после ответа.</p>
+          <div id="answerButtons" class="answers"></div>
+          <p id="resultText" class="result"></p>
+        </div>
+      </section>
+
+      <section id="screenFinish" class="screen finish-screen">
+        <div class="finish-box">
+          <div class="trophy">🏆</div>
+          <h2>Игра завершена!</h2>
+          <p id="finishText"></p>
+          <p id="achievementText" class="achievement"></p>
+          <button onclick="startGame()">🔁 Играть снова</button>
+          <button onclick="showScreen('screenProgress')">⭐ Посмотреть прогресс</button>
+          <button onclick="showScreen('screenMenu')">🏠 В меню</button>
+        </div>
+      </section>
+
+      <section id="screenProgress" class="screen">
+        <h2>⭐ Мой прогресс</h2>
+        <div class="progress-grid">
+          <div class="progress-item"><span>Лучший результат</span><strong id="bestScoreLabel">0</strong></div>
+          <div class="progress-item"><span>Сыграно игр</span><strong id="gamesPlayedLabel">0</strong></div>
+          <div class="progress-item"><span>Всего правильных ответов</span><strong id="totalCorrectLabel">0</strong></div>
+          <div class="progress-item"><span>Последний результат</span><strong id="lastScoreLabel">0</strong></div>
+        </div>
+        <h3>Достижения</h3>
+        <ul id="achievementsList" class="achievements-list"></ul>
+        <button onclick="resetProgress()">🗑 Сбросить прогресс</button>
+        <button onclick="showScreen('screenMenu')">⬅ Назад</button>
+      </section>
+
+      <section id="screenTeacher" class="screen">
+        <h2>👩‍🏫 Панель учителя</h2>
+        <div id="teacherLoginBox" class="teacher-login">
+          <p>Введите пароль учителя, чтобы добавлять задания и смотреть результаты.</p>
+          <input id="teacherPasswordInput" type="password" placeholder="Пароль учителя" />
+          <button onclick="loginTeacher()">🔐 Войти</button>
+        </div>
+        <div id="teacherContent" class="teacher-content hidden">
+          <div class="task-form">
+            <h3>➕ Добавить задание</h3>
+            <div class="form-grid">
+              <select id="taskLevel"><option value="1">Уровень 1</option><option value="2">Уровень 2</option><option value="3">Уровень 3</option></select>
+              <input id="taskEmoji" placeholder="Эмодзи" maxlength="4" value="🥗" />
+              <input id="taskText" placeholder="Текст вопроса" />
+              <input id="taskAnswer1" placeholder="Ответ 1" />
+              <input id="taskAnswer2" placeholder="Ответ 2" />
+              <select id="taskCorrect"><option value="0">Правильный: ответ 1</option><option value="1">Правильный: ответ 2</option></select>
+              <input id="taskInfo" placeholder="Подсказка/объяснение" />
+            </div>
+            <button onclick="addTeacherTask()">💾 Сохранить задание</button>
+          </div>
+                <div class="teacher-actions">
+          <button onclick="renderTeacherPanel()">🔄 Обновить таблицу</button>
+          <button onclick="exportTeacherCSV()">📥 Скачать CSV</button>
+          <button onclick="clearTeacherResults()">🗑 Очистить результаты</button>
+          <button onclick="showScreen('screenMenu')">⬅ Назад</button>
+        </div>
+        <div class="teacher-summary">
+          <div class="progress-item"><span>Всего попыток</span><strong id="teacherTotalGames">0</strong></div>
+          <div class="progress-item"><span>Лучший результат</span><strong id="teacherBestScore">0</strong></div>
+          <div class="progress-item"><span>Средний результат</span><strong id="teacherAvgScore">0</strong></div>
+        </div>
+        <div class="table-wrap">
+          <table class="teacher-table">
+            <thead>
+              <tr>
+                <th>№</th>
+                <th>Ученик</th>
+                <th>Баллы</th>
+                <th>Правильных</th>
+                <th>Процент</th>
+                <th>Дата</th>
+              </tr>
+            </thead>
+            <tbody id="teacherResultsBody"></tbody>
+          </table>
+        </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script type="module" src="firebase.js"></script>
+<script type="module" src="script.js"></script>
+</body>
+</html>
